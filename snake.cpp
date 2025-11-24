@@ -2,6 +2,7 @@
 #include <vector>
 #include <conio.h>
 #include <Windows.h>
+#include <cstdlib>
 
 double currentTime = 0;
 int currentScore = 0;
@@ -62,11 +63,20 @@ struct Position
 	int y;
 	char symbol;
 };
-
+Position food;
 std::vector<Position> snake;
 std::vector<Position> prevSnake;
 void logicGame()
 {
+	if (snake.back().x == food.x && snake.back().y == food.y)
+	{
+		currentScore += 1;
+		Position newSegment = snake[snake.size() - 2];
+		snake.insert(snake.end() - 1, newSegment);
+		food.x = rand() % (width - 1);
+		food.y = rand() % (height - 1);
+		return;
+	}
 	int x = snake.back().x;
 	int y = snake.back().y;
 	snake.back().symbol = '@';
@@ -87,9 +97,17 @@ void logicGame()
 	{
 		snake.push_back({x-1,y,'<'});
 	}
+	
+	
 	snake.erase(snake.begin());
+	if (snake.back().x == 0 || snake.back().x == width || snake.back().y == height || snake.back().y == 0)
+	{
+		gameLose = true;
+	}
+
+
 }
-Position food;
+
 void setup() 
 {
 	using namespace std;
