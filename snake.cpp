@@ -3,6 +3,7 @@
 #include <conio.h>
 #include <Windows.h>
 #include <cstdlib>
+#include <ctime>
 
 double currentTime = 0;
 int currentScore = 0;
@@ -23,11 +24,13 @@ void gameOverScreen();
 int main()
 {
 	setup();
+	clock_t startTime = clock();
 	while (!gameLose)
 	{
 		handleInput();
 		logicGame();
 		draw();
+		currentTime = (double)(clock() - startTime) / CLOCKS_PER_SEC;
 		Sleep(150);
 	}
 	gameOverScreen();
@@ -137,6 +140,7 @@ void setup()
 	{
 		cout << '-';
 	}
+
 }
 
 void draw()
@@ -158,6 +162,9 @@ void draw()
 	COORD coord = { (SHORT)food.x, (SHORT)food.y };
 	SetConsoleCursorPosition(hconsole, coord);
 	cout << food.symbol;
+	COORD infoCOORD = { 0 , (SHORT)(height + 3) };
+	SetConsoleCursorPosition(hconsole,infoCOORD);
+	cout << "Time:" << currentTime << "   Score:" << currentScore;
 	prevSnake = snake;
 }
 
